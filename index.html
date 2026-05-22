@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Tracker - Pilih Versi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .privacy-note {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 5px solid #10b981;
+        }
+
+        .privacy-note h3 {
+            color: #10b981;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privacy-note p {
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .privacy-note ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .privacy-note ul li {
+            color: #374151;
+            font-size: 14px;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .privacy-note ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .privacy-note .highlight {
+            background: #d1fae5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #065f46;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card.simple::before {
+            background: linear-gradient(90deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        .card-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .card.pro .card-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card.simple .card-badge {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+        }
+
+        .card h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+
+        .card .description {
+            font-size: 16px;
+            color: #6b7280;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            padding: 12px 0;
+            color: #374151;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .card.simple .features li::before {
+            background: #56ab2f;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            color: white;
+        }
+
+        .btn.pro {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn.simple {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.9;
+        }
+
+        .footer p {
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .card {
+                padding: 30px;
+            }
+
+            .card h2 {
+                font-size: 24px;
+            }
+        }
+
+        .recommended {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #fbbf24;
+            color: #78350f;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Finance Tracker</h1>
+            <p>Pilih versi yang sesuai dengan kebutuhan Anda</p>
+        </div>
+
+        <!-- Privacy Note -->
+        <div class="privacy-note">
+            <h3>🔒 Privasi & Keamanan Data Anda</h3>
+            <p>
+                Aplikasi ini menggunakan <span class="highlight">Local Storage</span> untuk menyimpan data. 
+                Semua data keuangan Anda tersimpan <strong>hanya di browser Anda sendiri</strong>, bukan di server kami.
+            </p>
+            <p><strong>Apa artinya bagi Anda?</strong></p>
+            <ul>
+                <li><strong>100% Privat:</strong> Tidak ada yang bisa melihat data pemasukan/pengeluaran Anda, termasuk developer</li>
+                <li><strong>100% Lokal:</strong> Data dan transaksi hanya tersimpan di perangkat Anda</li>
+                <li><strong>Gratis Selamanya:</strong> Tidak perlu biaya hosting database</li>
+                <li><strong>Cepat:</strong> Data langsung tersimpan di device Anda</li>
+                <li><strong>Aman:</strong> Data tidak dikirim ke server manapun</li>
+            </ul>
+            <p style="margin-top: 15px; font-size: 13px; color: #6b7280;">
+                ⚠️ <strong>Catatan:</strong> Jika Anda menghapus data browser (clear cache/cookies), data keuangan Anda akan hilang. 
+                Gunakan fitur Export Excel/PDF untuk backup data secara berkala.
+            </p>
+        </div>
+
+        <div class="cards">
+            <!-- Card Pro -->
+            <div class="card pro" onclick="window.location.href='index-pro.html'">
+                <span class="recommended">Rekomendasi</span>
+                <span class="card-badge">Professional</span>
+                <h2>Versi Pro</h2>
+                <p class="description">
+                    Fitur lengkap untuk pengelolaan keuangan yang komprehensif dengan grafik, export, dan analisis mendalam.
+                </p>
+                <ul class="features">
+                    <li>Pencatatan pemasukan & pengeluaran</li>
+                    <li>Grafik statistik interaktif</li>
+                    <li>Export Excel dengan styling profesional</li>
+                    <li>Export PDF dengan styling profesional</li>
+                    <li>Filter & pencarian transaksi</li>
+                    <li>Multi-user support</li>
+                    <li>Tab navigation lengkap</li>
+                    <li>Analisis keuangan mendalam</li>
+                </ul>
+                <a href="index-pro.html" class="btn pro">Pilih Versi Pro</a>
+            </div>
+
+            <!-- Card Simple -->
+            <div class="card simple" onclick="window.location.href='index-simple.html'">
+                <span class="card-badge">Simple</span>
+                <h2>Versi Simple</h2>
+                <p class="description">
+                    Versi ringan dan cepat untuk pencatatan keuangan dasar tanpa fitur kompleks.
+                </p>
+                <ul class="features">
+                    <li>Pencatatan pemasukan & pengeluaran</li>
+                    <li>Riwayat transaksi</li>
+                    <li>Summary total keuangan</li>
+                    <li>UI sederhana & mudah digunakan</li>
+                    <li>Lebih ringan & cepat</li>
+                    <li>Cocok untuk pemula</li>
+                </ul>
+                <a href="index-simple.html" class="btn simple">Pilih Versi Simple</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Login default: <strong>demo</strong> / <strong>demo</strong></p>
+            <p style="margin-top: 10px; font-size: 12px;">© 2026 Finance Tracker by Weteverse</p>
+            <p style="margin-top: 8px; font-size: 12px;">
+                Powered by: <a href="https://x.com/0xmjfmjf" target="_blank" rel="noopener noreferrer" style="color: white; text-decoration: underline; font-weight: 600;">@0xmjfmjf</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Format Tanggal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #374151;
+        }
+        h2 {
+            color: #6b7280;
+            font-size: 18px;
+        }
+        .result {
+            font-size: 24px;
+            font-weight: bold;
+            color: #22c55e;
+            margin: 10px 0;
+        }
+        .code {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        .correct {
+            color: #22c55e;
+        }
+        .wrong {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Format Tanggal</h1>
+    
+    <div class="test-box">
+        <h2>Format yang Benar: DD/MM/YYYY</h2>
+        <div class="code">
+function formatDate(dateStr) {
+    const date = new Date(dateStr + 'T00:00:00');
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 1: Tanggal 21 Mei 2026</h2>
+        <div class="code">Input: '2026-05-21'</div>
+        <div class="result" id="test1"></div>
+        <div id="test1-status"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 2: Tanggal 15 Januari 2026</h2>
+        <div class="code">Input: '2026-01-15'</div>
+        <div class="result" id="test2"></div>
+        <div id="test2-status"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 3: Tanggal 31 Desember 2025</h2>
+        <div class="code">Input: '2025-12-31'</div>
+        <div class="result" id="test3"></div>
+        <div id="test3-status"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 4: Tanggal Hari Ini</h2>
+        <div class="code" id="today-input"></div>
+        <div class="result" id="test4"></div>
+        <div id="test4-status"></div>
+    </div>
+
+    <script>
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        function checkFormat(result, expected) {
+            if (result === expected) {
+                return `<span class="correct">✅ BENAR: ${result}</span>`;
+            } else {
+                return `<span class="wrong">❌ SALAH: ${result} (seharusnya ${expected})</span>`;
+            }
+        }
+
+        // Test 1
+        const result1 = formatDate('2026-05-21');
+        document.getElementById('test1').textContent = result1;
+        document.getElementById('test1-status').innerHTML = checkFormat(result1, '21/05/2026');
+
+        // Test 2
+        const result2 = formatDate('2026-01-15');
+        document.getElementById('test2').textContent = result2;
+        document.getElementById('test2-status').innerHTML = checkFormat(result2, '15/01/2026');
+
+        // Test 3
+        const result3 = formatDate('2025-12-31');
+        document.getElementById('test3').textContent = result3;
+        document.getElementById('test3-status').innerHTML = checkFormat(result3, '31/12/2025');
+
+        // Test 4 - Today
+        const today = new Date().toISOString().substring(0, 10);
+        document.getElementById('today-input').textContent = `Input: '${today}'`;
+        const result4 = formatDate(today);
+        document.getElementById('test4').textContent = result4;
+        
+        const todayDate = new Date();
+        const expectedToday = `${String(todayDate.getDate()).padStart(2, '0')}/${String(todayDate.getMonth() + 1).padStart(2, '0')}/${todayDate.getFullYear()}`;
+        document.getElementById('test4-status').innerHTML = checkFormat(result4, expectedToday);
+    </script>
+</body>
+</html>

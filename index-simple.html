@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuangan Sederhana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .balance-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .income { color: #4ade80; }
+        .expense { color: #f87171; }
+
+        .tabs {
+            display: flex;
+            background: #f3f4f6;
+            padding: 5px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-income {
+            background: #4ade80;
+            color: white;
+        }
+
+        .btn-income:hover {
+            background: #22c55e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 222, 128, 0.4);
+        }
+
+        .btn-expense {
+            background: #f87171;
+            color: white;
+        }
+
+        .btn-expense:hover {
+            background: #ef4444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(248, 113, 113, 0.4);
+        }
+
+        .transaction-list {
+            margin-top: 20px;
+        }
+
+        .transaction-list-elegant {
+            margin-top: 10px;
+        }
+
+        .transaction-list-elegant::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .transaction-list-elegant::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .transaction-list-elegant::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .transaction-list-elegant::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .two-column-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 1024px) {
+            .two-column-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .column-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .column-card.income {
+            border: 2px solid #d1fae5;
+        }
+
+        .column-card.expense {
+            border: 2px solid #fecaca;
+        }
+
+        .balance-summary {
+            margin-top: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .balance-summary {
+                padding: 20px;
+                margin-top: 20px;
+            }
+
+            .balance-summary .balance-amount {
+                font-size: 28px !important;
+            }
+
+            .balance-summary .balance-icon {
+                font-size: 48px !important;
+            }
+
+            .column-card {
+                padding: 15px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+
+        .transaction-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .transaction-item:hover {
+            background: #f3f4f6;
+            transform: translateX(5px);
+        }
+
+        .transaction-info {
+            flex: 1;
+        }
+
+        .transaction-category {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 3px;
+        }
+
+        .transaction-desc {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 3px;
+        }
+
+        .transaction-date {
+            font-size: 11px;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .transaction-amount {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .transaction-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+        .transaction-delete:hover {
+            background: #dc2626;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group select {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .balance-amount {
+                font-size: 28px;
+            }
+            
+            .stat-value {
+                font-size: 16px;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: #374151;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .btn-close:hover {
+            background: #f3f4f6;
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        body.dark-mode .container {
+            background: #1e293b;
+        }
+
+        body.dark-mode .header {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+        }
+
+        body.dark-mode .tabs {
+            background: #334155;
+        }
+
+        body.dark-mode .tab {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        body.dark-mode .content {
+            background: #1e293b;
+        }
+
+        body.dark-mode .form-group label {
+            color: #ffffff;
+        }
+
+        body.dark-mode input,
+        body.dark-mode select,
+        body.dark-mode textarea {
+            background: #334155;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode input::placeholder {
+            color: #64748b;
+        }
+
+        body.dark-mode .filter-group {
+            background: #334155;
+        }
+
+        body.dark-mode .column-card {
+            background: #334155;
+        }
+
+        body.dark-mode .transaction-item {
+            background: #475569;
+        }
+
+        body.dark-mode .transaction-date {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1e293b;
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: #475569;
+        }
+
+        body.dark-mode .modal-header h2 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .btn-close {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .btn-close:hover {
+            background: #334155;
+        }
+
+        /* Alert Notification */
+        .alert-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 400px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-notification.dark {
+            background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+            color: #fef3c7;
+        }
+
+        .alert-notification .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .alert-notification .alert-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #92400e;
+        }
+
+        .alert-notification.dark .alert-title {
+            color: #fef3c7;
+        }
+
+        .alert-notification .alert-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #92400e;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .alert-notification.dark .alert-close {
+            color: #fef3c7;
+        }
+
+        .alert-notification .alert-body {
+            color: #78350f;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .alert-notification.dark .alert-body {
+            color: #fde68a;
+        }
+
+        @media (max-width: 768px) {
+            .alert-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button class="btn-icon" onclick="window.location.href='index.html'" title="Kembali ke Pilihan Versi" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer;">🏠</button>
+                    <h1>💰 Laporan Keuangan</h1>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-icon" onclick="toggleDarkMode()" id="darkModeToggle" title="Toggle Dark Mode" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer;">🌙</button>
+                    <button class="btn-icon" onclick="showAlertSettings()" title="Pengaturan Alert" style="background: rgba(255,255,255,0.2); border: none; color: white; font-size: 24px; width: 40px; height: 40px; border-radius: 10px; cursor: pointer;">🔔</button>
+                </div>
+            </div>
+            <div class="balance-card">
+                <div class="balance-label">Saldo Saat Ini</div>
+                <div class="balance-amount" id="totalBalance">Rp 0</div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Pemasukan</div>
+                        <div class="stat-value income" id="totalIncome">Rp 0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Pengeluaran</div>
+                        <div class="stat-value expense" id="totalExpense">Rp 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('add')">Tambah</button>
+            <button class="tab" onclick="switchTab('history')">Riwayat</button>
+        </div>
+
+        <div class="content">
+            <!-- Form Tambah Transaksi -->
+            <div id="addTab">
+                <div class="form-group">
+                    <label>Jumlah (Rp)</label>
+                    <input type="number" id="amount" placeholder="0" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select id="category">
+                        <option value="">Pilih Kategori</option>
+                        <optgroup label="Pemasukan">
+                            <option value="Gaji">💼 Gaji</option>
+                            <option value="Bonus">🎁 Bonus</option>
+                            <option value="Investasi">📈 Investasi</option>
+                            <option value="Lainnya">💵 Lainnya</option>
+                        </optgroup>
+                        <optgroup label="Pengeluaran">
+                            <option value="Makanan">🍔 Makanan</option>
+                            <option value="Transport">🚗 Transport</option>
+                            <option value="Belanja">🛒 Belanja</option>
+                            <option value="Tagihan">📱 Tagihan</option>
+                            <option value="Hiburan">🎮 Hiburan</option>
+                            <option value="Kesehatan">💊 Kesehatan</option>
+                            <option value="Pendidikan">📚 Pendidikan</option>
+                            <option value="Lain-lain">📦 Lain-lain</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <textarea id="description" rows="3" placeholder="Tulis keterangan..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-income" onclick="addTransaction('income')">
+                        ➕ Pemasukan
+                    </button>
+                    <button class="btn btn-expense" onclick="addTransaction('expense')">
+                        ➖ Pengeluaran
+                    </button>
+                </div>
+            </div>
+
+            <!-- Riwayat Transaksi -->
+            <div id="historyTab" style="display: none;">
+                <div class="filter-group">
+                    <select id="filterMonth" onchange="filterTransactions()">
+                        <option value="all">Semua Bulan</option>
+                    </select>
+                </div>
+                
+                <!-- 2 Kolom: Pemasukan dan Pengeluaran -->
+                <div class="two-column-grid">
+                    <!-- Kolom Pemasukan -->
+                    <div class="column-card income">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #d1fae5;">
+                            <h3 style="color: #059669; font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 24px;">💰</span> Pemasukan
+                            </h3>
+                            <div style="background: #d1fae5; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #065f46;" id="incomeCount">0 transaksi</div>
+                        </div>
+                        
+                        <div class="transaction-list-elegant" id="incomeList" style="max-height: 400px; overflow-y: auto; margin-bottom: 15px;"></div>
+                        
+                        <div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 20px; border-radius: 12px; margin-top: 15px; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.15);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <div style="font-size: 13px; color: #065f46; font-weight: 600; margin-bottom: 5px;">TOTAL PEMASUKAN</div>
+                                    <div style="font-size: 28px; font-weight: 800; color: #059669; letter-spacing: -0.5px;" id="incomeTotalDisplay">Rp 0</div>
+                                </div>
+                                <div style="font-size: 48px; opacity: 0.3;">📈</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kolom Pengeluaran -->
+                    <div class="column-card expense">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #fecaca;">
+                            <h3 style="color: #dc2626; font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                <span style="font-size: 24px;">💸</span> Pengeluaran
+                            </h3>
+                            <div style="background: #fecaca; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #991b1b;" id="expenseCount">0 transaksi</div>
+                        </div>
+                        
+                        <div class="transaction-list-elegant" id="expenseList" style="max-height: 400px; overflow-y: auto; margin-bottom: 15px;"></div>
+                        
+                        <div style="background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%); padding: 20px; border-radius: 12px; margin-top: 15px; box-shadow: 0 4px 15px rgba(220, 38, 38, 0.15);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <div>
+                                    <div style="font-size: 13px; color: #991b1b; font-weight: 600; margin-bottom: 5px;">TOTAL PENGELUARAN</div>
+                                    <div style="font-size: 28px; font-weight: 800; color: #dc2626; letter-spacing: -0.5px;" id="expenseTotalDisplay">Rp 0</div>
+                                </div>
+                                <div style="font-size: 48px; opacity: 0.3;">📉</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summary Balance -->
+                <div class="balance-summary">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                        <div>
+                            <div style="font-size: 14px; opacity: 0.9; margin-bottom: 8px; font-weight: 600;">SALDO AKHIR</div>
+                            <div class="balance-amount" style="font-size: 36px; font-weight: 900; letter-spacing: -1px;" id="balanceDisplay">Rp 0</div>
+                        </div>
+                        <div class="balance-icon" style="font-size: 64px; opacity: 0.2;">💰</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+
+        // Alert Settings (define early)
+        let alertSettings = {
+            enabled: false,
+            threshold: 1000000,
+            message: 'Waktunya berhemat! Saldo Anda sudah menipis.'
+        };
+
+        function loadAlertSettings() {
+            const saved = localStorage.getItem('alertSettings');
+            if (saved) {
+                alertSettings = JSON.parse(saved);
+            }
+        }
+
+        function checkBalanceAlert() {
+            if (!alertSettings.enabled) return;
+            
+            const balance = calculateBalance();
+            
+            if (balance < alertSettings.threshold) {
+                showBalanceAlert(balance);
+            }
+        }
+
+        function calculateBalance() {
+            const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const expense = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            return income - expense;
+        }
+
+        // Load settings early
+        loadAlertSettings();
+
+        // Set tanggal hari ini
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Initialize
+        updateSummary();
+        populateMonthFilter();
+        displayTransactions();
+
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            if (tab === 'add') {
+                document.getElementById('addTab').style.display = 'block';
+                document.getElementById('historyTab').style.display = 'none';
+                tabs[0].classList.add('active');
+            } else {
+                document.getElementById('addTab').style.display = 'none';
+                document.getElementById('historyTab').style.display = 'block';
+                tabs[1].classList.add('active');
+                displayTransactions();
+            }
+        }
+
+        function addTransaction(type) {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const category = document.getElementById('category').value;
+            const description = document.getElementById('description').value;
+            const date = document.getElementById('date').value;
+
+            if (!amount || amount <= 0) {
+                alert('Masukkan jumlah yang valid!');
+                return;
+            }
+
+            if (!category) {
+                alert('Pilih kategori!');
+                return;
+            }
+
+            if (!date) {
+                alert('Pilih tanggal!');
+                return;
+            }
+
+            const transaction = {
+                id: Date.now(),
+                type: type,
+                amount: amount,
+                category: category,
+                description: description || '-',
+                date: date,
+                timestamp: new Date().toISOString()
+            };
+
+            transactions.unshift(transaction);
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+
+            // Reset form
+            document.getElementById('amount').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('date').valueAsDate = new Date();
+
+            updateSummary();
+            alert(`${type === 'income' ? 'Pemasukan' : 'Pengeluaran'} berhasil ditambahkan!`);
+        }
+
+        function deleteTransaction(id) {
+            if (confirm('Hapus transaksi ini?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                localStorage.setItem('transactions', JSON.stringify(transactions));
+                updateSummary();
+                displayTransactions();
+            }
+        }
+
+        function updateSummary() {
+            const income = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const expense = transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const balance = income - expense;
+
+            document.getElementById('totalIncome').textContent = formatCurrency(income);
+            document.getElementById('totalExpense').textContent = formatCurrency(expense);
+            document.getElementById('totalBalance').textContent = formatCurrency(balance);
+            
+            // Check balance alert (only if alertSettings is defined)
+            if (typeof checkBalanceAlert === 'function') {
+                checkBalanceAlert();
+            }
+        }
+
+        function displayTransactions() {
+            const filterMonth = document.getElementById('filterMonth').value;
+
+            let filtered = transactions;
+
+            if (filterMonth !== 'all') {
+                filtered = filtered.filter(t => t.date.startsWith(filterMonth));
+            }
+
+            // Pisahkan pemasukan dan pengeluaran
+            const incomeTransactions = filtered.filter(t => t.type === 'income');
+            const expenseTransactions = filtered.filter(t => t.type === 'expense');
+
+            // Update count
+            document.getElementById('incomeCount').textContent = `${incomeTransactions.length} transaksi`;
+            document.getElementById('expenseCount').textContent = `${expenseTransactions.length} transaksi`;
+
+            // Display Pemasukan
+            const incomeListEl = document.getElementById('incomeList');
+            if (incomeTransactions.length === 0) {
+                incomeListEl.innerHTML = `
+                    <div style="padding: 40px 20px; text-align: center; color: #9ca3af;">
+                        <div style="font-size: 48px; margin-bottom: 10px; opacity: 0.5;">📭</div>
+                        <div style="font-size: 14px; font-weight: 500;">Belum ada pemasukan</div>
+                    </div>
+                `;
+            } else {
+                incomeListEl.innerHTML = incomeTransactions.map(t => `
+                    <div style="background: #f0fdf4; padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid #059669; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 4px 12px rgba(5, 150, 105, 0.15)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: #065f46; font-size: 15px; margin-bottom: 4px;">${t.category}</div>
+                                <div style="font-size: 13px; color: #6b7280; margin-bottom: 6px;">${t.description}</div>
+                                <div style="font-size: 11px; color: #9ca3af; display: flex; align-items: center; gap: 4px;">
+                                    <span>📅</span> ${formatDate(t.date)}
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 18px; font-weight: 800; color: #059669; margin-bottom: 4px;">+ ${formatCurrency(t.amount)}</div>
+                                <button onclick="deleteTransaction(${t.id}); event.stopPropagation();" style="background: #fee2e2; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s;" onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Display Pengeluaran
+            const expenseListEl = document.getElementById('expenseList');
+            if (expenseTransactions.length === 0) {
+                expenseListEl.innerHTML = `
+                    <div style="padding: 40px 20px; text-align: center; color: #9ca3af;">
+                        <div style="font-size: 48px; margin-bottom: 10px; opacity: 0.5;">📭</div>
+                        <div style="font-size: 14px; font-weight: 500;">Belum ada pengeluaran</div>
+                    </div>
+                `;
+            } else {
+                expenseListEl.innerHTML = expenseTransactions.map(t => `
+                    <div style="background: #fef2f2; padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid #dc2626; transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateX(5px)'; this.style.boxShadow='0 4px 12px rgba(220, 38, 38, 0.15)'" onmouseout="this.style.transform='translateX(0)'; this.style.boxShadow='none'">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: #991b1b; font-size: 15px; margin-bottom: 4px;">${t.category}</div>
+                                <div style="font-size: 13px; color: #6b7280; margin-bottom: 6px;">${t.description}</div>
+                                <div style="font-size: 11px; color: #9ca3af; display: flex; align-items: center; gap: 4px;">
+                                    <span>📅</span> ${formatDate(t.date)}
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 18px; font-weight: 800; color: #dc2626; margin-bottom: 4px;">- ${formatCurrency(t.amount)}</div>
+                                <button onclick="deleteTransaction(${t.id}); event.stopPropagation();" style="background: #fee2e2; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s;" onmouseover="this.style.background='#fecaca'" onmouseout="this.style.background='#fee2e2'">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update total display
+            const incomeTotal = incomeTransactions.reduce((sum, t) => sum + t.amount, 0);
+            const expenseTotal = expenseTransactions.reduce((sum, t) => sum + t.amount, 0);
+            const balance = incomeTotal - expenseTotal;
+            
+            document.getElementById('incomeTotalDisplay').textContent = formatCurrency(incomeTotal);
+            document.getElementById('expenseTotalDisplay').textContent = formatCurrency(expenseTotal);
+            document.getElementById('balanceDisplay').textContent = formatCurrency(balance);
+        }
+
+        function filterTransactions() {
+            displayTransactions();
+        }
+
+        function populateMonthFilter() {
+            const select = document.getElementById('filterMonth');
+            select.innerHTML = '<option value="all">Semua Bulan</option>';
+            
+            const currentYear = new Date().getFullYear();
+            const monthNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            
+            // Tambahkan 12 bulan untuk tahun ini
+            for (let i = 0; i < 12; i++) {
+                const monthValue = `${currentYear}-${String(i + 1).padStart(2, '0')}`;
+                const option = document.createElement('option');
+                option.value = monthValue;
+                option.textContent = `${monthNames[i]} ${currentYear}`;
+                select.appendChild(option);
+            }
+            
+            // Tambahkan tahun sebelumnya jika ada transaksi
+            const hasLastYear = transactions.some(t => t.date.startsWith(String(currentYear - 1)));
+            if (hasLastYear) {
+                for (let i = 0; i < 12; i++) {
+                    const monthValue = `${currentYear - 1}-${String(i + 1).padStart(2, '0')}`;
+                    const option = document.createElement('option');
+                    option.value = monthValue;
+                    option.textContent = `${monthNames[i]} ${currentYear - 1}`;
+                    select.appendChild(option);
+                }
+            }
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatDate(dateStr) {
+            // Parse manual untuk menghindari masalah timezone
+            const [year, month, day] = dateStr.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        function formatMonth(monthStr) {
+            const [year, month] = monthStr.split('-');
+            const date = new Date(year, month - 1);
+            return date.toLocaleDateString('id-ID', {
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        // Dark Mode Management
+        function toggleDarkMode() {
+            const body = document.body;
+            const isDark = body.classList.toggle('dark-mode');
+            
+            // Update toggle button icon
+            const toggleBtn = document.getElementById('darkModeToggle');
+            if (toggleBtn) {
+                toggleBtn.textContent = isDark ? '☀️' : '🌙';
+                toggleBtn.title = isDark ? 'Light Mode' : 'Dark Mode';
+            }
+            
+            // Save preference
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+        }
+
+        // Load dark mode preference
+        function loadDarkMode() {
+            const darkMode = localStorage.getItem('darkMode');
+            if (darkMode === 'enabled') {
+                document.body.classList.add('dark-mode');
+                const toggleBtn = document.getElementById('darkModeToggle');
+                if (toggleBtn) {
+                    toggleBtn.textContent = '☀️';
+                    toggleBtn.title = 'Light Mode';
+                }
+            }
+        }
+
+        // Alert Settings Management (UI functions only, data already defined above)
+        
+        function showAlertSettings() {
+            const modal = document.getElementById('alertModal');
+            if (!modal) return;
+            
+            // Load current settings
+            document.getElementById('alertEnabled').checked = alertSettings.enabled;
+            document.getElementById('alertThreshold').value = alertSettings.threshold;
+            document.getElementById('alertMessage').value = alertSettings.message;
+            
+            // Show/hide settings based on enabled state
+            document.getElementById('alertSettings').style.display = alertSettings.enabled ? 'block' : 'none';
+            
+            modal.classList.add('show');
+        }
+
+        function closeAlertModal() {
+            const modal = document.getElementById('alertModal');
+            if (modal) {
+                modal.classList.remove('show');
+            }
+        }
+
+        function toggleAlertEnabled() {
+            const enabled = document.getElementById('alertEnabled').checked;
+            document.getElementById('alertSettings').style.display = enabled ? 'block' : 'none';
+        }
+
+        function saveAlertSettings() {
+            const enabled = document.getElementById('alertEnabled').checked;
+            const threshold = parseFloat(document.getElementById('alertThreshold').value) || 1000000;
+            const message = document.getElementById('alertMessage').value || 'Waktunya berhemat! Saldo Anda sudah menipis.';
+            
+            alertSettings = {
+                enabled: enabled,
+                threshold: threshold,
+                message: message
+            };
+            
+            localStorage.setItem('alertSettings', JSON.stringify(alertSettings));
+            
+            closeAlertModal();
+            
+            // Show success message
+            showNotification('✅ Pengaturan alert berhasil disimpan!', 'success');
+            
+            // Check alert immediately
+            checkBalanceAlert();
+        }
+
+        
+        function showBalanceAlert(balance) {
+            // Remove existing alert if any
+            const existing = document.querySelector('.alert-notification');
+            if (existing) {
+                existing.remove();
+            }
+            
+            const isDark = document.body.classList.contains('dark-mode');
+            
+            const alert = document.createElement('div');
+            alert.className = 'alert-notification' + (isDark ? ' dark' : '');
+            alert.innerHTML = `
+                <div class="alert-header">
+                    <div class="alert-title">⚠️ Peringatan Saldo</div>
+                    <button class="alert-close" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+                <div class="alert-body">
+                    <strong>Saldo Anda:</strong> ${formatCurrency(balance)}<br>
+                    <strong>Batas minimum:</strong> ${formatCurrency(alertSettings.threshold)}<br>
+                    <br>
+                    <em>${alertSettings.message}</em>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // Auto remove after 10 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 10000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.alert-notification');
+            if (existing) {
+                existing.remove();
+            }
+            
+            const isDark = document.body.classList.contains('dark-mode');
+            
+            const colors = {
+                success: { bg: '#d1fae5', border: '#059669', text: '#065f46' },
+                error: { bg: '#fecaca', border: '#dc2626', text: '#991b1b' },
+                info: { bg: '#dbeafe', border: '#3b82f6', text: '#1e40af' }
+            };
+            
+            const color = colors[type] || colors.info;
+            
+            const alert = document.createElement('div');
+            alert.className = 'alert-notification' + (isDark ? ' dark' : '');
+            alert.style.background = `linear-gradient(135deg, ${color.bg}, ${color.bg})`;
+            alert.style.borderLeftColor = color.border;
+            alert.innerHTML = `
+                <div class="alert-header">
+                    <div class="alert-title" style="color: ${color.text};">${message}</div>
+                    <button class="alert-close" style="color: ${color.text};" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 3000);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', function() {
+            loadDarkMode();
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+            }
+        }
+    </script>
+
+    <!-- Modal Alert Settings -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>🔔 Pengaturan Alert Hemat</h2>
+                <button class="btn-close" onclick="closeAlertModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: #6b7280; margin-bottom: 20px;">
+                    Atur notifikasi untuk mengingatkan Anda berhemat saat saldo mencapai batas tertentu.
+                </p>
+                
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <input type="checkbox" id="alertEnabled" onchange="toggleAlertEnabled()" style="width: 20px; height: 20px; cursor: pointer;">
+                        <span style="font-weight: 600;">Aktifkan Alert Hemat</span>
+                    </label>
+                </div>
+
+                <div id="alertSettings" style="display: none;">
+                    <div class="form-group">
+                        <label>Batas Saldo Minimum</label>
+                        <input type="number" id="alertThreshold" placeholder="Contoh: 1000000" min="0" step="100000">
+                        <small style="color: #6b7280; display: block; margin-top: 5px;">
+                            Notifikasi akan muncul saat saldo Anda di bawah jumlah ini
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pesan Custom (Opsional)</label>
+                        <textarea id="alertMessage" rows="3" placeholder="Contoh: Waktunya berhemat! Saldo Anda sudah menipis." style="width: 100%; padding: 10px; border: 2px solid #e5e7eb; border-radius: 10px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 15px; border-radius: 10px; border-left: 4px solid #f59e0b; margin-top: 15px;">
+                        <div style="display: flex; gap: 10px;">
+                            <div style="font-size: 20px;">⚠️</div>
+                            <div>
+                                <div style="font-weight: 600; color: #92400e; margin-bottom: 5px;">Preview Alert</div>
+                                <div style="color: #78350f; font-size: 14px;" id="alertPreview">
+                                    Saldo Anda: <strong>Rp 950.000</strong><br>
+                                    Batas minimum: <strong>Rp 1.000.000</strong><br>
+                                    <em>Waktunya berhemat!</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button onclick="saveAlertSettings()" class="btn-primary" style="flex: 1;">💾 Simpan</button>
+                    <button onclick="closeAlertModal()" class="btn-secondary" style="flex: 1;">❌ Batal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; padding: 20px; background: #f9fafb; border-top: 1px solid #e5e7eb; margin-top: 20px;">
+        <p style="color: #374151; font-size: 12px; margin: 0;">© 2026 Finance Tracker by Weteverse</p>
+        <p style="margin-top: 8px; font-size: 12px; margin-bottom: 0;">
+            Powered by: <a href="https://x.com/0xmjfmjf" target="_blank" rel="noopener noreferrer" style="color: #667eea; text-decoration: none; font-weight: 600;">@0xmjfmjf</a>
+        </p>
+    </div>
+</body>
+</html>

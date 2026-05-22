@@ -1,0 +1,19 @@
+{
+  "name": "finance-tracker-app",
+  "version": "1.0.0",
+  "description": "Aplikasi Pencatat Keuangan Pribadi - Professional Finance Tracker",
+  "main": "index-pro.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "finance",
+    "tracker",
+    "keuangan",
+    "budget",
+    "expense"
+  ],
+  "author": "enowX Labs",
+  "license": "MIT"
+}
